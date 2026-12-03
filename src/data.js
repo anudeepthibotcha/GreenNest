@@ -1,12 +1,11 @@
 
-// ============================================================
-// GREENNEST - ONLINE NURSERY & GARDENING SERVICES PLATFORM
-// Complete centralized application data
-// ============================================================
-
-// ------------------------------------------------------------
-// 1. PRODUCT CATEGORIES
-// ------------------------------------------------------------
+/*
+ * GreenNest - Complete Nursery & Gardening Product Catalogue
+ * 8 categories × 15 products = 120 products
+ *
+ * Product data is demo data stored in the frontend.
+ * Connect a backend database before using this in production.
+ */
 
 export const categories = [
   "Indoor Plants",
@@ -19,583 +18,740 @@ export const categories = [
   "Fertilizers & Soil",
 ];
 
-// ------------------------------------------------------------
-// 2. PRODUCT FACTORY
-// ------------------------------------------------------------
-
-const productImages = {
-  plants: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700",
-  flowers: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=700",
-  succulents: "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=700",
-  seeds: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700",
-  pots: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=700",
-  tools: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700",
-  soil: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700",
+// Category images used as product-card image defaults.
+// Replace these URLs with your own product images whenever available.
+const categoryImages = {
+  "Indoor Plants":
+    "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=900",
+  "Outdoor Plants":
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900",
+  "Flowering Plants":
+    "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900",
+  "Succulents & Cacti":
+    "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=900",
+  Seeds:
+    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=900",
+  "Pots & Planters":
+    "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=900",
+  "Gardening Tools":
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900",
+  "Fertilizers & Soil":
+    "https://images.unsplash.com/photo-1589923188900-85dae523342b?w=900",
 };
 
-function makeProduct(
-  id,
-  name,
-  category,
-  price,
-  vendorId,
-  emoji,
-  description,
-  imageType,
-  type = "Outdoor",
-  size = "Medium"
-) {
-  const image = productImages[imageType] || productImages.plants;
+/*
+ * Product format:
+ * name, price, originalPrice, stock, rating, reviewCount,
+ * emoji, brand, description, sunlight, watering,
+ * difficulty, size, featured
+ */
 
-  return {
-    id,
-    sku: `GN-PL-${String(id).padStart(3, "0")}`,
-    name,
-    category,
-    type,
-    price,
-    originalPrice: Math.round(price * 1.2),
-    stock: 15 + (id % 35),
-    rating: Number((4.4 + (id % 6) * 0.1).toFixed(1)),
-    reviewCount: 20 + id * 3,
-    emoji,
-    brand: getVendorName(vendorId),
-    vendorId,
-    description,
-    care: getCareInstructions(category),
-    sunlight: getSunlight(category),
-    watering: getWatering(category),
-    difficulty: id % 4 === 0 ? "Medium" : "Easy",
-    size,
-    availability: "In Stock",
-    featured: id % 5 === 0,
-    image,
-  };
-}
+const productDefinitions = {
+  "Indoor Plants": [
+    ["Monstera Deliciosa", 599, 799, 25, 4.8, 124, "🌿", "GreenNest", "A tropical foliage plant with beautiful split leaves.", "Indirect sunlight", "Once a week", "Easy", "Medium", true],
+    ["Snake Plant", 349, 449, 40, 4.7, 98, "🪴", "Urban Leaf", "A hardy indoor plant suitable for beginners.", "Low to bright indirect light", "Every 2–3 weeks", "Easy", "Small", true],
+    ["Peace Lily", 449, 599, 28, 4.6, 86, "🌱", "GreenNest", "An elegant indoor plant with glossy leaves and white flowers.", "Low to medium indirect light", "Once a week", "Easy", "Medium", true],
+    ["Areca Palm", 799, 999, 18, 4.5, 63, "🌴", "Nature Home", "A decorative palm that adds a tropical feel to interiors.", "Bright indirect light", "Twice a week", "Medium", "Large", false],
+    ["ZZ Plant", 499, 649, 32, 4.8, 112, "🌿", "Urban Leaf", "A low-maintenance plant with attractive waxy leaves.", "Low to bright indirect light", "Every 2–3 weeks", "Easy", "Medium", true],
+    ["Rubber Plant", 699, 899, 20, 4.6, 72, "🪴", "GreenNest", "A striking foliage plant with broad, glossy leaves.", "Bright indirect light", "Once a week", "Medium", "Medium", false],
+    ["Golden Pothos", 199, 299, 55, 4.9, 205, "🍃", "Leaf Life", "A trailing plant ideal for shelves and hanging baskets.", "Low to bright indirect light", "Once a week", "Easy", "Small", true],
+    ["Spider Plant", 249, 349, 38, 4.6, 91, "🌱", "Leaf Life", "An easy-growing plant with arching striped leaves.", "Bright indirect light", "Once a week", "Easy", "Small", false],
+    ["Boston Fern", 399, 499, 22, 4.4, 58, "🌿", "Nature Home", "A lush fern that looks beautiful in hanging planters.", "Indirect light", "Keep soil lightly moist", "Medium", "Medium", false],
+    ["Dracaena Marginata", 549, 699, 19, 4.5, 67, "🌴", "GreenNest", "A tall decorative plant with narrow, arching leaves.", "Indirect sunlight", "Once a week", "Easy", "Large", false],
+    ["Chinese Evergreen", 449, 599, 24, 4.6, 77, "🍃", "Urban Leaf", "A colorful foliage plant for indoor spaces.", "Low to medium indirect light", "Once a week", "Easy", "Medium", false],
+    ["Philodendron Brasil", 399, 499, 30, 4.7, 84, "🌿", "Leaf Life", "A trailing philodendron with attractive green and yellow leaves.", "Bright indirect light", "Once a week", "Easy", "Small", false],
+    ["Calathea Orbifolia", 799, 999, 14, 4.4, 43, "🪴", "Nature Home", "A decorative plant with large patterned leaves.", "Medium indirect light", "Keep soil lightly moist", "Hard", "Medium", false],
+    ["Fiddle Leaf Fig", 1299, 1599, 12, 4.5, 51, "🌳", "GreenNest", "A statement indoor tree with large violin-shaped leaves.", "Bright indirect light", "Once a week", "Hard", "Large", false],
+    ["Jade Plant", 299, 399, 35, 4.8, 109, "🌱", "Urban Leaf", "A compact succulent-like houseplant with fleshy leaves.", "Bright light", "When soil dries", "Easy", "Small", false],
+  ],
 
-function getVendorName(vendorId) {
-  const vendors = {
-    1: "Green Valley Nursery",
-    2: "Nature First Nursery",
-    3: "Bloom Garden Center",
-    4: "Farm Fresh Seeds",
-    5: "Urban Pots",
-    6: "GardenPro",
-    7: "Rahul Kumar",
-    8: "Succulent World",
-    9: "Green Thumb Services",
-    10: "Earth Care Organics",
-  };
+  "Outdoor Plants": [
+    ["Areca Palm Outdoor", 699, 899, 20, 4.5, 54, "🌴", "GreenNest", "A tropical palm suitable for outdoor garden spaces.", "Partial sunlight", "Twice a week", "Easy", "Large", true],
+    ["Hibiscus Plant", 249, 349, 40, 4.7, 103, "🌺", "Garden World", "A flowering shrub that brightens outdoor gardens.", "Full sunlight", "Daily in summer", "Easy", "Medium", true],
+    ["Croton Plant", 299, 399, 32, 4.5, 76, "🍂", "Garden World", "A colorful foliage plant for balconies and gardens.", "Bright sunlight", "Twice a week", "Medium", "Medium", false],
+    ["Bougainvillea", 349, 449, 28, 4.8, 119, "🌸", "GreenNest", "A vibrant climbing shrub with colorful bracts.", "Full sunlight", "When soil dries", "Easy", "Medium", true],
+    ["Ixora Plant", 249, 329, 35, 4.4, 48, "🌺", "Nature Home", "A compact shrub with clusters of bright flowers.", "Full to partial sunlight", "Regular watering", "Medium", "Medium", false],
+    ["Money Plant Outdoor", 199, 299, 45, 4.6, 89, "🍃", "Leaf Life", "A versatile climber for outdoor walls and trellises.", "Partial sunlight", "Twice a week", "Easy", "Small", false],
+    ["Bamboo Plant", 499, 649, 24, 4.5, 61, "🎋", "GreenNest", "A decorative bamboo plant for outdoor landscaping.", "Partial sunlight", "Keep soil moist", "Medium", "Large", false],
+    ["Jasmine Plant", 299, 399, 36, 4.8, 132, "🌼", "Garden World", "A fragrant flowering plant for home gardens.", "Full sunlight", "Regular watering", "Medium", "Medium", true],
+    ["Lemon Plant", 599, 799, 16, 4.6, 73, "🍋", "Nature Home", "A young citrus plant suitable for sunny gardens.", "Full sunlight", "Regular watering", "Medium", "Large", false],
+    ["Guava Plant", 499, 649, 18, 4.5, 66, "🌳", "GreenNest", "A fruit-bearing plant for home gardens.", "Full sunlight", "Regular watering", "Medium", "Large", false],
+    ["Curry Leaf Plant", 199, 279, 42, 4.8, 147, "🌿", "Garden World", "A useful aromatic plant for kitchen gardens.", "Full sunlight", "Regular watering", "Easy", "Medium", true],
+    ["Tulsi Plant", 99, 149, 60, 4.9, 231, "🌱", "GreenNest", "A traditional aromatic herb for balconies and gardens.", "Full sunlight", "Daily in summer", "Easy", "Small", true],
+    ["Aloe Vera Outdoor", 179, 249, 48, 4.7, 115, "🌵", "Urban Leaf", "A hardy plant suitable for sunny outdoor spaces.", "Full sunlight", "When soil dries", "Easy", "Small", false],
+    ["Tecoma Plant", 399, 499, 21, 4.4, 39, "🌼", "Nature Home", "A flowering shrub for landscape borders and gardens.", "Full sunlight", "Twice a week", "Easy", "Medium", false],
+    ["Bottle Brush Plant", 549, 699, 15, 4.5, 42, "🌳", "Garden World", "An ornamental shrub with distinctive brush-like flowers.", "Full sunlight", "Regular watering", "Medium", "Large", false],
+  ],
 
-  return vendors[vendorId] || "GreenNest Marketplace";
-}
+  "Flowering Plants": [
+    ["Rose Plant", 299, 399, 35, 4.8, 142, "🌹", "Garden World", "A classic flowering plant available in attractive colors.", "Full sunlight", "Daily in warm weather", "Medium", "Medium", true],
+    ["Peace Lily", 449, 599, 28, 4.6, 86, "🌼", "GreenNest", "An elegant flowering houseplant with white blooms.", "Indirect sunlight", "Once a week", "Easy", "Medium", true],
+    ["Marigold Plant", 99, 149, 60, 4.7, 122, "🌼", "Garden World", "A cheerful flowering plant for pots and garden beds.", "Full sunlight", "Regular watering", "Easy", "Small", false],
+    ["Petunia Plant", 149, 199, 42, 4.6, 84, "🌸", "Nature Home", "A colorful flowering plant for balconies and containers.", "Full sunlight", "Regular watering", "Easy", "Small", true],
+    ["Geranium Plant", 249, 329, 26, 4.5, 59, "🌺", "GreenNest", "A popular flowering plant with long-lasting blooms.", "Full to partial sunlight", "When topsoil dries", "Medium", "Medium", false],
+    ["Chrysanthemum", 199, 279, 32, 4.7, 91, "🌼", "Garden World", "A flowering plant with dense decorative blooms.", "Full sunlight", "Regular watering", "Medium", "Medium", false],
+    ["Dahlia Plant", 249, 349, 24, 4.6, 73, "🌺", "Nature Home", "A showy flowering plant with colorful layered petals.", "Full sunlight", "Regular watering", "Medium", "Medium", false],
+    ["Anthurium", 699, 899, 15, 4.6, 47, "🌺", "GreenNest", "A tropical flowering plant with glossy leaves and bright spathes.", "Bright indirect light", "Once a week", "Medium", "Medium", true],
+    ["Kalanchoe Flowering", 199, 279, 30, 4.5, 63, "🌸", "Urban Leaf", "A compact flowering succulent for bright spaces.", "Bright light", "When soil dries", "Easy", "Small", false],
+    ["Periwinkle Plant", 99, 149, 55, 4.7, 105, "🌸", "Garden World", "A hardy flowering plant for garden borders.", "Full sunlight", "Regular watering", "Easy", "Small", false],
+    ["Ixora Dwarf", 249, 329, 29, 4.4, 44, "🌺", "Nature Home", "A compact flowering shrub for pots and garden edges.", "Full sunlight", "Regular watering", "Medium", "Medium", false],
+    ["Plumeria Plant", 399, 499, 18, 4.7, 82, "🌼", "GreenNest", "A tropical plant known for fragrant flowers.", "Full sunlight", "When soil dries", "Medium", "Medium", false],
+    ["Begonia Plant", 249, 349, 25, 4.5, 58, "🌸", "Urban Leaf", "A decorative flowering plant for bright shaded areas.", "Indirect sunlight", "Keep soil lightly moist", "Medium", "Small", false],
+    ["Adenium Desert Rose", 499, 649, 16, 4.8, 96, "🌺", "Nature Home", "A striking flowering plant with a sculptural trunk.", "Full sunlight", "When soil dries", "Medium", "Medium", true],
+    ["Balsam Plant", 99, 149, 50, 4.4, 38, "🌷", "Garden World", "An easy-growing annual flowering plant.", "Partial sunlight", "Regular watering", "Easy", "Small", false],
+  ],
 
-function getCareInstructions(category) {
-  const instructions = {
-    "Indoor Plants": "Keep in suitable indirect light and water according to soil moisture.",
-    "Outdoor Plants": "Provide suitable sunlight and water according to the weather.",
-    "Flowering Plants": "Provide adequate sunlight, regular watering, and remove dry flowers.",
-    "Succulents & Cacti": "Use well-draining soil and allow the soil to dry between watering.",
-    Seeds: "Follow the seed packet instructions for sowing, sunlight, and watering.",
-    "Pots & Planters": "Clean regularly and ensure suitable drainage for planted containers.",
-    "Gardening Tools": "Clean and dry after use. Store in a safe, dry location.",
-    "Fertilizers & Soil": "Follow the manufacturer's application and storage instructions.",
-  };
+  "Succulents & Cacti": [
+    ["Aloe Vera", 179, 249, 48, 4.7, 115, "🌵", "Urban Leaf", "A hardy succulent with thick water-storing leaves.", "Bright sunlight", "When soil dries", "Easy", "Small", true],
+    ["Echeveria", 199, 279, 40, 4.8, 107, "🌵", "GreenNest", "A rosette-shaped succulent for decorative arrangements.", "Bright sunlight", "When soil dries", "Easy", "Small", true],
+    ["Jade Succulent", 249, 329, 35, 4.8, 109, "🪴", "Urban Leaf", "A compact succulent with fleshy oval leaves.", "Bright sunlight", "When soil dries", "Easy", "Small", false],
+    ["Haworthia Zebra", 249, 349, 32, 4.7, 88, "🌵", "Nature Home", "A small succulent with distinctive white striped leaves.", "Bright indirect light", "When soil dries", "Easy", "Small", false],
+    ["String of Pearls", 399, 499, 20, 4.5, 62, "🌿", "GreenNest", "A trailing succulent with bead-like leaves.", "Bright indirect light", "When soil dries", "Medium", "Small", false],
+    ["Opuntia Cactus", 299, 399, 24, 4.5, 57, "🌵", "Desert Life", "A distinctive cactus suitable for sunny windowsills.", "Full sunlight", "When soil dries", "Easy", "Small", false],
+    ["Moon Cactus", 249, 329, 28, 4.6, 74, "🌵", "Desert Life", "A colorful grafted cactus for decorative pots.", "Bright indirect light", "When soil dries", "Easy", "Small", true],
+    ["Mammillaria Cactus", 199, 279, 30, 4.4, 43, "🌵", "Desert Life", "A compact cactus with a rounded growth habit.", "Full sunlight", "When soil dries", "Easy", "Small", false],
+    ["Sedum Morganianum", 349, 449, 18, 4.6, 51, "🌿", "GreenNest", "A trailing succulent with plump decorative leaves.", "Bright indirect light", "When soil dries", "Medium", "Small", false],
+    ["Gasteria", 249, 329, 25, 4.5, 46, "🌱", "Nature Home", "A slow-growing succulent with thick patterned leaves.", "Indirect sunlight", "When soil dries", "Easy", "Small", false],
+    ["Agave Plant", 499, 649, 15, 4.7, 68, "🌵", "Desert Life", "A sculptural succulent for outdoor containers.", "Full sunlight", "When soil dries", "Easy", "Medium", false],
+    ["Lithops Living Stones", 349, 449, 16, 4.4, 39, "🪨", "Desert Life", "A fascinating small succulent resembling colorful stones.", "Bright sunlight", "Very occasional watering", "Hard", "Small", false],
+    ["String of Hearts", 399, 499, 19, 4.7, 71, "💚", "GreenNest", "A trailing plant with delicate heart-shaped leaves.", "Bright indirect light", "When soil dries", "Medium", "Small", false],
+    ["Graptopetalum", 249, 329, 27, 4.5, 48, "🌵", "Urban Leaf", "A rosette-forming succulent with pastel foliage.", "Bright sunlight", "When soil dries", "Easy", "Small", false],
+    ["Barrel Cactus", 399, 499, 17, 4.6, 53, "🌵", "Desert Life", "A round ornamental cactus for sunny spaces.", "Full sunlight", "When soil dries", "Easy", "Medium", false],
+  ],
 
-  return instructions[category] || "Follow the product instructions.";
-}
+  Seeds: [
+    ["Tomato Seeds", 49, 69, 100, 4.7, 132, "🍅", "Seed World", "Seeds for growing tomatoes in pots and garden beds.", "Full sunlight", "Keep soil moist", "Easy", "20 seeds", true],
+    ["Chilli Seeds", 39, 59, 110, 4.6, 105, "🌶️", "Seed World", "Seeds for growing chillies in a home kitchen garden.", "Full sunlight", "Regular watering", "Easy", "30 seeds", true],
+    ["Coriander Seeds", 29, 49, 120, 4.8, 174, "🌿", "Farm Fresh", "Seeds for fresh coriander leaves at home.", "Partial sunlight", "Keep soil moist", "Easy", "50 seeds", false],
+    ["Spinach Seeds", 35, 55, 95, 4.7, 98, "🥬", "Farm Fresh", "Fast-growing seeds for leafy greens.", "Partial sunlight", "Regular watering", "Easy", "30 seeds", false],
+    ["Fenugreek Seeds", 29, 45, 105, 4.6, 89, "🌱", "Farm Fresh", "Seeds for growing fresh methi leaves.", "Partial sunlight", "Regular watering", "Easy", "40 seeds", false],
+    ["Carrot Seeds", 39, 59, 90, 4.5, 72, "🥕", "Seed World", "Seeds for growing carrots in suitable garden soil.", "Full sunlight", "Keep soil moist", "Medium", "30 seeds", false],
+    ["Radish Seeds", 35, 55, 92, 4.6, 78, "🌱", "Seed World", "Quick-growing radish seeds for home gardens.", "Full sunlight", "Regular watering", "Easy", "30 seeds", false],
+    ["Marigold Seeds", 49, 69, 100, 4.7, 114, "🌼", "Flower Farm", "Seeds for bright marigold flowers.", "Full sunlight", "Regular watering", "Easy", "25 seeds", true],
+    ["Sunflower Seeds", 59, 79, 85, 4.8, 126, "🌻", "Flower Farm", "Seeds for growing cheerful sunflowers.", "Full sunlight", "Regular watering", "Easy", "15 seeds", true],
+    ["Zinnia Seeds", 49, 69, 88, 4.6, 82, "🌸", "Flower Farm", "Colorful annual flower seeds for garden beds.", "Full sunlight", "Regular watering", "Easy", "30 seeds", false],
+    ["Basil Seeds", 39, 59, 95, 4.7, 91, "🌿", "Farm Fresh", "Seeds for growing aromatic basil.", "Full sunlight", "Keep soil moist", "Easy", "25 seeds", false],
+    ["Lettuce Seeds", 45, 65, 80, 4.5, 64, "🥬", "Seed World", "Seeds for fresh salad greens in containers.", "Partial sunlight", "Regular watering", "Medium", "30 seeds", false],
+    ["Cucumber Seeds", 49, 69, 90, 4.6, 77, "🥒", "Seed World", "Seeds for growing cucumbers in sunny gardens.", "Full sunlight", "Regular watering", "Easy", "15 seeds", false],
+    ["Pumpkin Seeds", 49, 69, 75, 4.5, 59, "🎃", "Farm Fresh", "Seeds for growing pumpkins in open garden spaces.", "Full sunlight", "Regular watering", "Medium", "10 seeds", false],
+    ["Cosmos Seeds", 49, 69, 85, 4.7, 93, "🌸", "Flower Farm", "Easy-growing flower seeds for colorful garden borders.", "Full sunlight", "Moderate watering", "Easy", "30 seeds", false],
+  ],
 
-function getSunlight(category) {
-  if (category === "Indoor Plants") return "Indirect sunlight";
-  if (category === "Outdoor Plants") return "Full or partial sunlight";
-  if (category === "Flowering Plants") return "Full sunlight";
-  if (category === "Succulents & Cacti") return "Bright sunlight";
-  if (category === "Seeds") return "According to seed variety";
-  return "Not applicable";
-}
+  "Pots & Planters": [
+    ["Terracotta Pot - Small", 79, 99, 80, 4.7, 125, "🏺", "Clay Craft", "Breathable clay pot for small plants and herbs.", "Indoor & Outdoor", "Not applicable", "Easy", "4 inch", true],
+    ["Terracotta Pot - Large", 249, 299, 45, 4.7, 87, "🏺", "Clay Craft", "Large clay pot for mature plants.", "Indoor & Outdoor", "Not applicable", "Easy", "10 inch", false],
+    ["Ceramic Planter - White", 399, 499, 35, 4.6, 73, "🪴", "Home Garden", "Minimal white ceramic planter for indoor decor.", "Indoor", "Not applicable", "Easy", "6 inch", true],
+    ["Ceramic Planter - Blue", 449, 549, 28, 4.5, 61, "🪴", "Home Garden", "Decorative ceramic planter for home and office.", "Indoor", "Not applicable", "Easy", "6 inch", false],
+    ["Hanging Planter", 299, 399, 40, 4.7, 92, "🪴", "Home Garden", "Hanging planter for trailing plants and balconies.", "Indoor & Outdoor", "Not applicable", "Easy", "8 inch", true],
+    ["Self-Watering Pot", 499, 649, 25, 4.6, 78, "💧", "Grow Smart", "Planter with a water reservoir for convenient plant care.", "Indoor", "Not applicable", "Easy", "Medium", false],
+    ["Plastic Nursery Pots Set", 149, 199, 100, 4.5, 114, "🪴", "Grow Smart", "Reusable lightweight nursery pots for seedlings.", "Indoor & Outdoor", "Not applicable", "Easy", "Set of 10", false],
+    ["Fiber Planter", 349, 449, 32, 4.4, 53, "🪴", "Home Garden", "Lightweight planter for balconies and patios.", "Indoor & Outdoor", "Not applicable", "Easy", "Medium", false],
+    ["Wooden Planter Box", 799, 999, 15, 4.6, 46, "🪵", "Garden World", "Wooden planter box for herbs and decorative plants.", "Outdoor", "Not applicable", "Medium", "Large", false],
+    ["Metal Plant Stand", 699, 899, 20, 4.5, 57, "🪑", "Home Garden", "Decorative stand to display indoor plants.", "Indoor", "Not applicable", "Easy", "Medium", true],
+    ["Wall-Mounted Planter", 399, 499, 24, 4.4, 42, "🪴", "Grow Smart", "Space-saving planter for vertical gardens.", "Indoor & Outdoor", "Not applicable", "Medium", "Medium", false],
+    ["Concrete Planter", 499, 649, 18, 4.6, 49, "🏺", "Clay Craft", "Modern concrete planter for decorative plants.", "Indoor & Outdoor", "Not applicable", "Easy", "Medium", false],
+    ["Fabric Grow Bag - 12 inch", 99, 149, 100, 4.7, 143, "🛍️", "Grow Smart", "Breathable grow bag for vegetables and flowers.", "Outdoor", "Not applicable", "Easy", "12 inch", true],
+    ["Fabric Grow Bag - 18 inch", 149, 199, 85, 4.7, 116, "🛍️", "Grow Smart", "Large fabric grow bag for vegetables and fruit plants.", "Outdoor", "Not applicable", "Easy", "18 inch", false],
+    ["Decorative Table Planter", 249, 349, 38, 4.5, 68, "🪴", "Home Garden", "Compact decorative planter for desks and shelves.", "Indoor", "Not applicable", "Easy", "Small", false],
+  ],
 
-function getWatering(category) {
-  if (category === "Indoor Plants") return "Once or twice a week";
-  if (category === "Outdoor Plants") return "2-3 times a week";
-  if (category === "Flowering Plants") return "Regular watering";
-  if (category === "Succulents & Cacti") return "Every 2-3 weeks";
-  if (category === "Seeds") return "Keep soil moist during germination";
-  return "Not applicable";
-}
+  "Gardening Tools": [
+    ["Garden Hand Trowel", 149, 199, 50, 4.6, 88, "🛠️", "GardenPro", "Hand tool for digging, planting and transferring soil.", "Outdoor", "Not applicable", "Easy", "Standard", true],
+    ["Pruning Shears", 299, 399, 35, 4.7, 105, "✂️", "GardenPro", "Shears for trimming stems and small branches.", "Outdoor", "Not applicable", "Easy", "Standard", true],
+    ["Garden Hand Fork", 129, 179, 45, 4.5, 62, "🛠️", "GardenPro", "Useful for loosening soil and removing weeds.", "Outdoor", "Not applicable", "Easy", "Standard", false],
+    ["Watering Can - 1 Litre", 149, 199, 60, 4.6, 94, "🚿", "Grow Smart", "Small watering can for indoor plants.", "Indoor", "Not applicable", "Easy", "1 litre", true],
+    ["Watering Can - 5 Litre", 399, 499, 30, 4.6, 71, "🚿", "Grow Smart", "Large watering can for garden beds and pots.", "Outdoor", "Not applicable", "Easy", "5 litre", false],
+    ["Garden Hose Pipe", 699, 899, 20, 4.4, 47, "💧", "GardenPro", "Flexible hose for watering outdoor gardens.", "Outdoor", "Not applicable", "Easy", "15 metres", false],
+    ["Spray Bottle", 99, 149, 80, 4.5, 109, "💦", "Grow Smart", "Hand sprayer for misting plants and applying diluted solutions.", "Indoor & Outdoor", "Not applicable", "Easy", "500 ml", true],
+    ["Garden Rake", 349, 449, 22, 4.5, 52, "🛠️", "GardenPro", "Tool for collecting leaves and leveling soil.", "Outdoor", "Not applicable", "Medium", "Standard", false],
+    ["Garden Gloves", 149, 199, 75, 4.6, 96, "🧤", "GardenPro", "Protective gloves for regular gardening activities.", "Outdoor", "Not applicable", "Easy", "Medium", false],
+    ["Weeder Tool", 179, 249, 40, 4.5, 65, "🛠️", "GardenPro", "Hand tool for removing weeds and roots.", "Outdoor", "Not applicable", "Easy", "Standard", false],
+    ["Garden Shovel", 499, 649, 18, 4.6, 57, "⛏️", "GardenPro", "Shovel for digging and moving soil.", "Outdoor", "Not applicable", "Medium", "Standard", false],
+    ["Garden Tool Kit", 799, 999, 25, 4.8, 121, "🧰", "GardenPro", "Multi-piece kit for everyday home gardening.", "Outdoor", "Not applicable", "Easy", "5 pieces", true],
+    ["Plant Support Stakes", 99, 149, 90, 4.4, 49, "🪵", "Grow Smart", "Stakes to support young plants and climbing stems.", "Indoor & Outdoor", "Not applicable", "Easy", "Set of 10", false],
+    ["Twist Plant Ties", 79, 119, 100, 4.5, 73, "🪢", "Grow Smart", "Reusable ties for supporting plants and vines.", "Indoor & Outdoor", "Not applicable", "Easy", "Set of 20", false],
+    ["Leaf Cleaning Brush", 129, 179, 45, 4.4, 42, "🧹", "Home Garden", "Soft brush for cleaning dust from plant leaves.", "Indoor", "Not applicable", "Easy", "Small", false],
+  ],
 
-// ------------------------------------------------------------
-// 3. PRODUCT DATA - 80 PRODUCTS
-// 10 PRODUCTS IN EACH CATEGORY
-// ------------------------------------------------------------
+  "Fertilizers & Soil": [
+    ["Organic Vermicompost", 149, 199, 70, 4.8, 156, "🌱", "Earth Care", "Organic compost made from processed earthworm castings.", "Indoor & Outdoor", "Not applicable", "Easy", "1 kg", true],
+    ["Potting Mix", 129, 179, 80, 4.7, 139, "🪴", "Earth Care", "General-purpose growing mix for container plants.", "Indoor & Outdoor", "Not applicable", "Easy", "2 kg", true],
+    ["Cocopeat Block", 99, 149, 90, 4.6, 112, "🥥", "Earth Care", "Compressed cocopeat for improving moisture retention.", "Indoor & Outdoor", "Not applicable", "Easy", "650 g", false],
+    ["Perlite", 149, 199, 55, 4.6, 79, "⚪", "Grow Smart", "Lightweight growing medium that improves aeration.", "Indoor & Outdoor", "Not applicable", "Easy", "1 litre", false],
+    ["Neem Cake Powder", 119, 169, 60, 4.7, 97, "🌿", "Earth Care", "Organic soil amendment made from neem seed cake.", "Outdoor", "Not applicable", "Medium", "1 kg", true],
+    ["Bone Meal Fertilizer", 179, 229, 40, 4.5, 58, "🌱", "Plant Nutrition", "Phosphorus-rich soil amendment for suitable plants.", "Outdoor", "Not applicable", "Medium", "1 kg", false],
+    ["Organic Manure", 99, 149, 85, 4.7, 121, "🌱", "Earth Care", "Organic manure for improving garden soil.", "Outdoor", "Not applicable", "Easy", "2 kg", false],
+    ["NPK Plant Fertilizer", 199, 249, 45, 4.5, 68, "🧪", "Plant Nutrition", "Balanced NPK fertilizer. Follow the product label for application.", "Outdoor", "Not applicable", "Medium", "500 g", false],
+    ["Seaweed Extract", 249, 329, 35, 4.6, 73, "🌊", "Plant Nutrition", "Seaweed-based plant supplement for use as directed.", "Indoor & Outdoor", "Not applicable", "Medium", "250 ml", false],
+    ["Liquid Plant Food", 179, 229, 50, 4.5, 82, "💧", "Plant Nutrition", "Liquid plant nutrient for suitable houseplants.", "Indoor", "Not applicable", "Easy", "250 ml", true],
+    ["Cactus Potting Mix", 149, 199, 50, 4.7, 91, "🌵", "Desert Life", "Fast-draining mix designed for cacti and succulents.", "Indoor & Outdoor", "Not applicable", "Easy", "1 kg", false],
+    ["Orchid Potting Mix", 199, 259, 35, 4.6, 64, "🌸", "Plant Nutrition", "Chunky growing medium for suitable orchid varieties.", "Indoor", "Not applicable", "Medium", "1 kg", false],
+    ["Garden Soil", 99, 149, 100, 4.5, 107, "🌍", "Earth Care", "General garden soil for outdoor planting and soil preparation.", "Outdoor", "Not applicable", "Easy", "5 kg", true],
+    ["Leaf Compost", 129, 179, 65, 4.7, 86, "🍂", "Earth Care", "Composted leaves for improving garden soil structure.", "Outdoor", "Not applicable", "Easy", "2 kg", false],
+    ["Seed Starting Mix", 149, 199, 45, 4.6, 72, "🌱", "Grow Smart", "Fine-textured growing medium for seed germination.", "Indoor & Outdoor", "Not applicable", "Easy", "1 kg", false],
+  ],
+};
 
-const productRecords = [
-  // INDOOR PLANTS - 10 PRODUCTS
-  [1, "Monstera Deliciosa", "Indoor Plants", 799, 1, "🌿", "A tropical indoor plant with beautiful split leaves.", "plants", "Indoor", "Medium"],
-  [2, "Snake Plant", "Indoor Plants", 499, 2, "🪴", "A low-maintenance indoor plant for homes and offices.", "plants", "Indoor", "Small"],
-  [3, "Rubber Plant", "Indoor Plants", 699, 1, "🌱", "An attractive foliage plant with thick glossy leaves.", "plants", "Indoor", "Medium"],
-  [4, "Money Plant", "Indoor Plants", 249, 2, "🍃", "A popular trailing plant for shelves and hanging baskets.", "plants", "Indoor", "Small"],
-  [5, "ZZ Plant", "Indoor Plants", 649, 1, "🪴", "A hardy decorative plant with waxy green leaves.", "plants", "Indoor", "Medium"],
-  [6, "Boston Fern", "Indoor Plants", 399, 3, "🌿", "A lush fern suitable for indoor hanging baskets.", "plants", "Indoor", "Medium"],
-  [7, "Bamboo Palm", "Indoor Plants", 749, 2, "🎋", "A graceful palm for bright indoor spaces.", "plants", "Indoor", "Large"],
-  [8, "Dracaena Plant", "Indoor Plants", 599, 1, "🌱", "A decorative foliage plant for home interiors.", "plants", "Indoor", "Medium"],
-  [9, "Philodendron Brasil", "Indoor Plants", 549, 2, "🍃", "A trailing plant with green and yellow variegated leaves.", "plants", "Indoor", "Small"],
-  [10, "Spider Plant", "Indoor Plants", 299, 3, "🌿", "A beginner-friendly plant with arching green leaves.", "plants", "Indoor", "Medium"],
+// Assign a type for the existing Indoor / Outdoor filter.
+const categoryTypes = {
+  "Indoor Plants": "indoor",
+  "Outdoor Plants": "outdoor",
+  "Flowering Plants": "outdoor",
+  "Succulents & Cacti": "both",
+  Seeds: "both",
+  "Pots & Planters": "both",
+  "Gardening Tools": "both",
+  "Fertilizers & Soil": "both",
+};
 
-  // OUTDOOR PLANTS - 10 PRODUCTS
-  [11, "Areca Palm", "Outdoor Plants", 899, 1, "🌴", "A lush tropical palm for balconies and gardens.", "plants", "Outdoor", "Large"],
-  [12, "Croton Plant", "Outdoor Plants", 349, 1, "🍃", "A colourful foliage plant with red, yellow, and green leaves.", "plants", "Outdoor", "Medium"],
-  [13, "Bougainvillea Plant", "Outdoor Plants", 449, 3, "🌺", "A colourful outdoor plant suitable for garden spaces.", "flowers", "Outdoor", "Medium"],
-  [14, "Lemon Plant", "Outdoor Plants", 599, 1, "🍋", "A young lemon plant for gardens and large containers.", "plants", "Outdoor", "Medium"],
-  [15, "Guava Plant", "Outdoor Plants", 499, 3, "🌳", "A young guava plant for home gardens.", "plants", "Outdoor", "Medium"],
-  [16, "Mango Plant", "Outdoor Plants", 799, 1, "🥭", "A young mango plant suitable for outdoor growing.", "plants", "Outdoor", "Large"],
-  [17, "Curry Leaf Plant", "Outdoor Plants", 249, 3, "🌿", "A useful aromatic plant for home kitchens and gardens.", "plants", "Outdoor", "Medium"],
-  [18, "Tulsi Plant", "Outdoor Plants", 149, 1, "🌱", "A traditional aromatic plant for home gardens.", "plants", "Outdoor", "Small"],
-  [19, "Jade Outdoor Plant", "Outdoor Plants", 299, 8, "🌵", "A hardy plant suitable for sunny outdoor spaces.", "succulents", "Outdoor", "Small"],
-  [20, "Hibiscus Outdoor Plant", "Outdoor Plants", 399, 3, "🌺", "A tropical plant with large colourful blooms.", "flowers", "Outdoor", "Medium"],
+// Convert the compact definitions into complete product objects.
+export const starterProducts = categories.flatMap((category) => {
+  return productDefinitions[category].map((item, index) => {
+    const [
+      name,
+      price,
+      originalPrice,
+      stock,
+      rating,
+      reviewCount,
+      emoji,
+      brand,
+      description,
+      sunlight,
+      watering,
+      difficulty,
+      size,
+      featured,
+    ] = item;
 
-  // FLOWERING PLANTS - 10 PRODUCTS
-  [21, "Peace Lily", "Flowering Plants", 599, 2, "🌸", "An elegant plant with beautiful white blooms.", "flowers", "Indoor", "Medium"],
-  [22, "Rose Plant", "Flowering Plants", 349, 3, "🌹", "A flowering rose plant for balconies and gardens.", "flowers", "Outdoor", "Small"],
-  [23, "Marigold Plant", "Flowering Plants", 149, 3, "🌼", "A bright flowering plant for outdoor gardens.", "flowers", "Outdoor", "Small"],
-  [24, "Hibiscus Plant", "Flowering Plants", 399, 1, "🌺", "A tropical flowering plant with colourful blooms.", "flowers", "Outdoor", "Medium"],
-  [25, "Jasmine Plant", "Flowering Plants", 299, 3, "🌼", "A fragrant flowering plant for balconies and gardens.", "flowers", "Outdoor", "Medium"],
-  [26, "Chrysanthemum Plant", "Flowering Plants", 249, 3, "🌸", "A colourful plant that brightens outdoor spaces.", "flowers", "Outdoor", "Small"],
-  [27, "Lavender Plant", "Flowering Plants", 499, 3, "💜", "An aromatic plant with attractive purple flowers.", "flowers", "Outdoor", "Medium"],
-  [28, "Geranium Plant", "Flowering Plants", 299, 1, "🌺", "A decorative flowering plant for balconies.", "flowers", "Outdoor", "Small"],
-  [29, "Petunia Plant", "Flowering Plants", 199, 3, "🌷", "A colourful flowering plant for pots and garden beds.", "flowers", "Outdoor", "Small"],
-  [30, "Ixora Plant", "Flowering Plants", 349, 1, "🌺", "A compact flowering shrub with clustered blooms.", "flowers", "Outdoor", "Medium"],
+    const id = categories.indexOf(category) * 15 + index + 1;
 
-  // SUCCULENTS & CACTI - 10 PRODUCTS
-  [31, "Jade Plant", "Succulents & Cacti", 299, 8, "🌵", "A compact succulent with thick green leaves.", "succulents", "Indoor", "Small"],
-  [32, "Aloe Vera", "Succulents & Cacti", 199, 8, "🌵", "A popular succulent with thick fleshy leaves.", "succulents", "Indoor", "Small"],
-  [33, "Cactus Collection", "Succulents & Cacti", 499, 8, "🌵", "A collection of small decorative cacti.", "succulents", "Indoor", "Set of 3"],
-  [34, "Echeveria Succulent", "Succulents & Cacti", 179, 8, "🌵", "A compact rosette-shaped succulent.", "succulents", "Indoor", "Small"],
-  [35, "Haworthia Zebra", "Succulents & Cacti", 229, 8, "🌵", "A small succulent with distinctive white stripes.", "succulents", "Indoor", "Small"],
-  [36, "String of Pearls", "Succulents & Cacti", 349, 8, "🌿", "A trailing succulent with bead-like leaves.", "succulents", "Indoor", "Small"],
-  [37, "Moon Cactus", "Succulents & Cacti", 249, 8, "🌵", "A colourful grafted cactus for decorative displays.", "succulents", "Indoor", "Small"],
-  [38, "Zebra Cactus", "Succulents & Cacti", 199, 8, "🌵", "A compact succulent with patterned leaves.", "succulents", "Indoor", "Small"],
-  [39, "Burro's Tail", "Succulents & Cacti", 399, 8, "🌱", "A trailing succulent suitable for hanging planters.", "succulents", "Indoor", "Small"],
-  [40, "Golden Barrel Cactus", "Succulents & Cacti", 449, 8, "🌵", "A rounded decorative cactus for bright spaces.", "succulents", "Outdoor", "Medium"],
+    return {
+      id,
+      sku: `GN-${String(id).padStart(4, "0")}`,
+      name,
+      category,
+      type: categoryTypes[category],
+      price,
+      originalPrice,
+      stock,
+      rating,
+      reviewCount,
+      emoji,
+      brand,
+      vendorId: 1,
+      description,
+      care: `${sunlight}. Watering: ${watering}.`,
+      sunlight,
+      watering,
+      difficulty,
+      size,
+      availability: stock > 0 ? "In Stock" : "Out of Stock",
+      featured,
+      image: categoryImages[category],
+    };
+  });
+});
 
-  // SEEDS - 10 PRODUCTS
-  [41, "Organic Vegetable Seeds", "Seeds", 199, 4, "🌱", "A collection of seeds for growing vegetables at home.", "seeds", "Outdoor", "Seed Pack"],
-  [42, "Sunflower Seeds", "Seeds", 99, 4, "🌻", "Seeds for growing bright sunflower plants.", "seeds", "Outdoor", "Seed Pack"],
-  [43, "Tomato Seeds", "Seeds", 79, 4, "🍅", "Seeds for growing fresh tomatoes in home gardens.", "seeds", "Outdoor", "Seed Pack"],
-  [44, "Cucumber Seeds", "Seeds", 69, 4, "🥒", "Seeds suitable for home kitchen gardens.", "seeds", "Outdoor", "Seed Pack"],
-  [45, "Chilli Seeds", "Seeds", 59, 4, "🌶️", "Seeds for growing chilli plants in containers.", "seeds", "Outdoor", "Seed Pack"],
-  [46, "Spinach Seeds", "Seeds", 49, 4, "🥬", "Seeds for growing fresh spinach at home.", "seeds", "Outdoor", "Seed Pack"],
-  [47, "Coriander Seeds", "Seeds", 39, 4, "🌿", "Seeds for growing fresh coriander leaves.", "seeds", "Outdoor", "Seed Pack"],
-  [48, "Carrot Seeds", "Seeds", 69, 4, "🥕", "Seeds for growing carrots in garden beds.", "seeds", "Outdoor", "Seed Pack"],
-  [49, "Radish Seeds", "Seeds", 49, 4, "🌱", "Fast-growing seeds for home vegetable gardens.", "seeds", "Outdoor", "Seed Pack"],
-  [50, "Basil Seeds", "Seeds", 89, 4, "🌿", "Seeds for growing aromatic basil plants.", "seeds", "Outdoor", "Seed Pack"],
-
-  // POTS & PLANTERS - 10 PRODUCTS
-  [51, "Ceramic Planter", "Pots & Planters", 449, 5, "🏺", "A stylish ceramic planter for indoor plants.", "pots", "Indoor", "Medium"],
-  [52, "Hanging Planter", "Pots & Planters", 349, 5, "🪴", "A decorative hanging planter for balconies.", "pots", "Indoor", "Medium"],
-  [53, "Terracotta Pot Set", "Pots & Planters", 599, 5, "🏺", "A set of traditional terracotta pots.", "pots", "Outdoor", "Set of 3"],
-  [54, "Wooden Plant Stand", "Pots & Planters", 799, 5, "🪵", "A decorative wooden stand for displaying plants.", "pots", "Indoor", "Medium"],
-  [55, "Self-Watering Pot", "Pots & Planters", 399, 5, "🪴", "A planter designed to maintain soil moisture.", "pots", "Indoor", "Medium"],
-  [56, "Plastic Garden Pot Set", "Pots & Planters", 299, 5, "🪴", "Lightweight pots for everyday gardening.", "pots", "Outdoor", "Set of 5"],
-  [57, "Decorative Wall Planter", "Pots & Planters", 499, 5, "🏺", "A wall-mounted planter for decorative green spaces.", "pots", "Indoor", "Medium"],
-  [58, "Large Garden Tub", "Pots & Planters", 699, 5, "🪴", "A large container for growing outdoor plants.", "pots", "Outdoor", "Large"],
-  [59, "Metal Plant Stand", "Pots & Planters", 899, 5, "🪴", "A sturdy stand for displaying multiple plants.", "pots", "Indoor", "Large"],
-  [60, "Mini Desk Planter", "Pots & Planters", 149, 5, "🏺", "A compact planter for desks and shelves.", "pots", "Indoor", "Small"],
-
-  // GARDENING TOOLS - 10 PRODUCTS
-  [61, "Gardening Tool Kit", "Gardening Tools", 699, 6, "🧰", "A practical kit containing essential gardening tools.", "tools", "Outdoor", "Complete Kit"],
-  [62, "Pruning Shears", "Gardening Tools", 299, 6, "✂️", "A pruning tool for trimming branches and plants.", "tools", "Outdoor", "Standard"],
-  [63, "Watering Can", "Gardening Tools", 249, 6, "🚿", "A lightweight watering can for home gardens.", "tools", "Outdoor", "5 Litres"],
-  [64, "Garden Gloves", "Gardening Tools", 179, 6, "🧤", "Reusable gloves for planting and garden maintenance.", "tools", "Outdoor", "Medium"],
-  [65, "Garden Hand Trowel", "Gardening Tools", 149, 6, "🛠️", "A compact tool for planting and soil preparation.", "tools", "Outdoor", "Standard"],
-  [66, "Garden Rake", "Gardening Tools", 249, 6, "🧹", "A useful rake for collecting leaves and garden debris.", "tools", "Outdoor", "Standard"],
-  [67, "Garden Spray Bottle", "Gardening Tools", 129, 6, "💧", "A spray bottle for misting plants and seedlings.", "tools", "Indoor", "500 ml"],
-  [68, "Garden Hose Pipe", "Gardening Tools", 899, 6, "🚿", "A flexible hose pipe for watering garden areas.", "tools", "Outdoor", "15 Metres"],
-  [69, "Soil Moisture Meter", "Gardening Tools", 399, 6, "📏", "A tool for checking soil moisture levels.", "tools", "Indoor", "Standard"],
-  [70, "Garden Wheelbarrow", "Gardening Tools", 1499, 6, "🛒", "A garden cart for moving soil and garden materials.", "tools", "Outdoor", "Large"],
-
-  // FERTILIZERS & SOIL - 10 PRODUCTS
-  [71, "Organic Vermicompost", "Fertilizers & Soil", 199, 10, "🌱", "Organic compost for improving soil structure.", "soil", "Outdoor", "5 kg"],
-  [72, "Potting Soil Mix", "Fertilizers & Soil", 249, 10, "🪴", "A general-purpose potting mix for common plants.", "soil", "Outdoor", "5 kg"],
-  [73, "Cocopeat Block", "Fertilizers & Soil", 149, 10, "🌱", "A lightweight growing medium for seed starting.", "soil", "Outdoor", "1 kg Block"],
-  [74, "Neem Cake Fertilizer", "Fertilizers & Soil", 179, 10, "🌿", "A plant-based soil amendment for gardening.", "soil", "Outdoor", "1 kg"],
-  [75, "Perlite Growing Medium", "Fertilizers & Soil", 179, 10, "🪴", "A lightweight medium that improves soil aeration.", "soil", "Outdoor", "1 kg"],
-  [76, "Organic Bone Meal", "Fertilizers & Soil", 249, 10, "🌱", "A soil amendment commonly used as a phosphorus source.", "soil", "Outdoor", "1 kg"],
-  [77, "Organic Neem Oil", "Fertilizers & Soil", 199, 10, "🌿", "A neem-based garden care product.", "soil", "Outdoor", "250 ml"],
-  [78, "Seaweed Plant Tonic", "Fertilizers & Soil", 299, 10, "🌱", "A seaweed-based plant tonic for garden use.", "soil", "Outdoor", "500 ml"],
-  [79, "Organic Manure", "Fertilizers & Soil", 149, 10, "🌱", "Organic manure for improving garden soil.", "soil", "Outdoor", "2 kg"],
-  [80, "Cactus Potting Mix", "Fertilizers & Soil", 199, 10, "🌵", "A well-draining soil mix for cacti and succulents.", "soil", "Outdoor", "2 kg"],
-];
-
-export const starterProducts = productRecords.map((record) =>
-  makeProduct(...record)
-);
-
-// ------------------------------------------------------------
-// 4. GARDENING SERVICES
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// GARDENING SERVICES
+// ---------------------------------------------------------------------
 
 export const starterServices = [
   {
     id: 1,
-    name: "Home Gardening",
-    category: "Gardening",
-    description: "Professional assistance with setting up and maintaining home gardens.",
-    price: 799,
-    duration: "2 hours",
-    emoji: "🏡",
-    providerId: 7,
+    name: "Plant Installation",
+    category: "Planting",
+    description: "Professional planting and arrangement of plants at your home.",
+    price: 499,
+    duration: "1–2 hours",
+    providerId: 6,
     rating: 4.8,
-    available: true,
   },
   {
     id: 2,
-    name: "Lawn Maintenance",
+    name: "Garden Maintenance",
     category: "Maintenance",
-    description: "Keep your lawn neat, healthy, and beautiful with regular maintenance.",
-    price: 999,
-    duration: "3 hours",
-    emoji: "🌳",
-    providerId: 6,
+    description: "Routine garden cleaning, pruning, and plant maintenance.",
+    price: 799,
+    duration: "2 hours",
+    providerId: 7,
     rating: 4.7,
-    available: true,
   },
   {
     id: 3,
-    name: "Plant Care & Pruning",
-    category: "Plant Care",
-    description: "Professional pruning, repotting, trimming, and routine plant care.",
-    price: 599,
-    duration: "1.5 hours",
-    emoji: "✂️",
-    providerId: 7,
-    rating: 4.9,
-    available: true,
+    name: "Lawn Care",
+    category: "Lawn Care",
+    description: "Lawn trimming, cleaning, and basic lawn maintenance.",
+    price: 999,
+    duration: "2–3 hours",
+    providerId: 9,
+    rating: 4.6,
   },
   {
     id: 4,
-    name: "Garden Setup",
-    category: "Gardening",
-    description: "Plan and create a beautiful garden space based on your requirements.",
+    name: "Balcony Garden Setup",
+    category: "Garden Setup",
+    description: "Create a compact balcony garden with suitable plants and planters.",
     price: 1499,
-    duration: "4 hours",
-    emoji: "🌼",
-    providerId: 9,
-    rating: 4.8,
-    available: true,
+    duration: "3–4 hours",
+    providerId: 6,
+    rating: 4.9,
   },
   {
     id: 5,
-    name: "Balcony Garden Setup",
-    category: "Gardening",
-    description: "Transform your balcony into a beautiful green space.",
-    price: 1199,
-    duration: "3 hours",
-    emoji: "🌿",
+    name: "Plant Repotting",
+    category: "Plant Care",
+    description: "Repot plants using suitable containers and growing medium.",
+    price: 299,
+    duration: "30–60 minutes",
     providerId: 7,
     rating: 4.7,
-    available: true,
   },
   {
     id: 6,
-    name: "Terrace Gardening",
-    category: "Gardening",
-    description: "Professional setup and maintenance of terrace gardens.",
-    price: 1799,
-    duration: "4 hours",
-    emoji: "🏠",
-    providerId: 6,
+    name: "Terrace Garden Setup",
+    category: "Garden Setup",
+    description: "Plan and set up a terrace garden for your available space.",
+    price: 2499,
+    duration: "Half day",
+    providerId: 9,
     rating: 4.8,
-    available: true,
   },
   {
     id: 7,
-    name: "Plant Repotting",
-    category: "Plant Care",
-    description: "Repot indoor and outdoor plants with suitable soil and containers.",
+    name: "Pruning and Trimming",
+    category: "Maintenance",
+    description: "Pruning of suitable plants and removal of dry branches.",
     price: 399,
     duration: "1 hour",
-    emoji: "🪴",
-    providerId: 7,
+    providerId: 6,
     rating: 4.6,
-    available: true,
   },
   {
     id: 8,
-    name: "Garden Cleaning",
-    category: "Maintenance",
-    description: "Removal of dry leaves and basic outdoor garden cleaning.",
-    price: 699,
-    duration: "2 hours",
-    emoji: "🧹",
-    providerId: 9,
-    rating: 4.5,
-    available: true,
+    name: "Kitchen Garden Setup",
+    category: "Garden Setup",
+    description: "Setup assistance for growing herbs and vegetables at home.",
+    price: 1199,
+    duration: "2–3 hours",
+    providerId: 7,
+    rating: 4.8,
   },
   {
     id: 9,
-    name: "Vegetable Garden Setup",
-    category: "Gardening",
-    description: "Set up a home vegetable garden with suitable containers and soil.",
-    price: 1299,
-    duration: "3 hours",
-    emoji: "🥕",
-    providerId: 7,
-    rating: 4.8,
-    available: true,
+    name: "Plant Health Consultation",
+    category: "Consultation",
+    description: "Basic assessment of plant health and care recommendations.",
+    price: 249,
+    duration: "30 minutes",
+    providerId: 9,
+    rating: 4.7,
   },
   {
     id: 10,
-    name: "Monthly Garden Maintenance",
+    name: "Seasonal Garden Cleanup",
     category: "Maintenance",
-    description: "Monthly maintenance covering pruning, watering checks, and plant care.",
-    price: 2499,
-    duration: "Monthly package",
-    emoji: "🌻",
+    description: "Seasonal cleaning, removal of dry leaves, and garden preparation.",
+    price: 899,
+    duration: "2–3 hours",
     providerId: 6,
-    rating: 4.9,
-    available: true,
+    rating: 4.6,
   },
 ];
 
-// ------------------------------------------------------------
-// 5. NURSERY AND GARDENER PROVIDERS
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// PROVIDERS
+// ---------------------------------------------------------------------
 
 export const starterProviders = [
-  { id: 1, name: "Green Valley Nursery", email: "greenvalley@example.com", phone: "9876543210", type: "Nursery", city: "Hyderabad", address: "Miyapur, Hyderabad", experience: "8 years", status: "Approved", joinedDate: "2026-01-15", productCount: 10 },
-  { id: 2, name: "Nature First Nursery", email: "naturefirst@example.com", phone: "9876543211", type: "Nursery", city: "Hyderabad", address: "Kukatpally, Hyderabad", experience: "5 years", status: "Approved", joinedDate: "2026-02-10", productCount: 10 },
-  { id: 3, name: "Bloom Garden Center", email: "bloomgarden@example.com", phone: "9876543212", type: "Nursery", city: "Hyderabad", address: "Madhapur, Hyderabad", experience: "6 years", status: "Pending", joinedDate: "2026-03-12", productCount: 10 },
-  { id: 4, name: "Farm Fresh Seeds", email: "farmfresh@example.com", phone: "9876543213", type: "Nursery", city: "Hyderabad", address: "Kompally, Hyderabad", experience: "4 years", status: "Approved", joinedDate: "2026-04-05", productCount: 10 },
-  { id: 5, name: "Urban Pots", email: "urbanpots@example.com", phone: "9876543214", type: "Nursery", city: "Secunderabad", address: "Begumpet, Hyderabad", experience: "3 years", status: "Pending", joinedDate: "2026-05-18", productCount: 10 },
-  { id: 6, name: "GardenPro Services", email: "gardenpro@example.com", phone: "9876543215", type: "Gardener", city: "Hyderabad", address: "Gachibowli, Hyderabad", experience: "7 years", status: "Approved", joinedDate: "2026-06-01", productCount: 0 },
-  { id: 7, name: "Rahul Kumar", email: "rahul.gardener@example.com", phone: "9876543216", type: "Gardener", city: "Hyderabad", address: "Kondapur, Hyderabad", experience: "5 years", status: "Approved", joinedDate: "2026-06-15", productCount: 0 },
-  { id: 8, name: "Succulent World", email: "succulent@example.com", phone: "9876543217", type: "Nursery", city: "Hyderabad", address: "Manikonda, Hyderabad", experience: "4 years", status: "Approved", joinedDate: "2026-07-20", productCount: 10 },
-  { id: 9, name: "Green Thumb Services", email: "greenthumb@example.com", phone: "9876543218", type: "Gardener", city: "Hyderabad", address: "Jubilee Hills, Hyderabad", experience: "9 years", status: "Pending", joinedDate: "2026-08-12", productCount: 0 },
-  { id: 10, name: "Earth Care Organics", email: "earthcare@example.com", phone: "9876543219", type: "Nursery", city: "Hyderabad", address: "LB Nagar, Hyderabad", experience: "6 years", status: "Rejected", joinedDate: "2026-09-01", productCount: 10 },
+  {
+    id: 1,
+    name: "GreenNest Nursery",
+    type: "Nursery",
+    email: "greennest@example.com",
+    phone: "9000000001",
+    location: "Hyderabad",
+    verified: true,
+    status: "Verified",
+    rating: 4.8,
+  },
+  {
+    id: 2,
+    name: "Urban Leaf Nursery",
+    type: "Nursery",
+    email: "urbanleaf@example.com",
+    phone: "9000000002",
+    location: "Hyderabad",
+    verified: true,
+    status: "Verified",
+    rating: 4.7,
+  },
+  {
+    id: 3,
+    name: "Garden World",
+    type: "Nursery",
+    email: "gardenworld@example.com",
+    phone: "9000000003",
+    location: "Secunderabad",
+    verified: true,
+    status: "Verified",
+    rating: 4.6,
+  },
+  {
+    id: 4,
+    name: "Nature Home Plants",
+    type: "Nursery",
+    email: "naturehome@example.com",
+    phone: "9000000004",
+    location: "Miyapur",
+    verified: true,
+    status: "Verified",
+    rating: 4.5,
+  },
+  {
+    id: 5,
+    name: "Desert Life Succulents",
+    type: "Nursery",
+    email: "desertlife@example.com",
+    phone: "9000000005",
+    location: "Kukatpally",
+    verified: true,
+    status: "Verified",
+    rating: 4.7,
+  },
+  {
+    id: 6,
+    name: "GardenPro Services",
+    type: "Gardener",
+    email: "gardenpro@example.com",
+    phone: "9000000006",
+    location: "Hyderabad",
+    verified: true,
+    status: "Verified",
+    rating: 4.9,
+  },
+  {
+    id: 7,
+    name: "Rahul Kumar",
+    type: "Gardener",
+    email: "rahul.gardener@example.com",
+    phone: "9000000007",
+    location: "Madhapur",
+    verified: true,
+    status: "Verified",
+    rating: 4.7,
+  },
+  {
+    id: 8,
+    name: "Earth Care Organics",
+    type: "Nursery",
+    email: "earthcare@example.com",
+    phone: "9000000008",
+    location: "Gachibowli",
+    verified: true,
+    status: "Verified",
+    rating: 4.6,
+  },
+  {
+    id: 9,
+    name: "Green Thumb Services",
+    type: "Gardener",
+    email: "greenthumb@example.com",
+    phone: "9000000009",
+    location: "Kondapur",
+    verified: true,
+    status: "Verified",
+    rating: 4.8,
+  },
+  {
+    id: 10,
+    name: "Plant Care Experts",
+    type: "Gardener",
+    email: "plantcare@example.com",
+    phone: "9000000010",
+    location: "Begumpet",
+    verified: false,
+    status: "Pending",
+    rating: 0,
+  },
 ];
 
-// ------------------------------------------------------------
-// 6. SAMPLE CUSTOMERS
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// SAMPLE USERS
+// ---------------------------------------------------------------------
 
 export const starterUsers = [
-  { id: 1, name: "Ananya Reddy", email: "ananya@example.com", phone: "9000000001", role: "Customer", city: "Hyderabad", status: "Active", joinedDate: "2026-01-10" },
-  { id: 2, name: "Arjun Sharma", email: "arjun@example.com", phone: "9000000002", role: "Customer", city: "Hyderabad", status: "Active", joinedDate: "2026-02-15" },
-  { id: 3, name: "Priya Mehta", email: "priya@example.com", phone: "9000000003", role: "Customer", city: "Secunderabad", status: "Active", joinedDate: "2026-03-20" },
-  { id: 4, name: "Karthik Rao", email: "karthik@example.com", phone: "9000000004", role: "Customer", city: "Hyderabad", status: "Active", joinedDate: "2026-04-05" },
-  { id: 5, name: "Sneha Patel", email: "sneha@example.com", phone: "9000000005", role: "Customer", city: "Hyderabad", status: "Active", joinedDate: "2026-05-11" },
-  { id: 6, name: "Rahul Verma", email: "rahul@example.com", phone: "9000000006", role: "Customer", city: "Hyderabad", status: "Active", joinedDate: "2026-06-17" },
-  { id: 7, name: "Divya Rao", email: "divya@example.com", phone: "9000000007", role: "Customer", city: "Secunderabad", status: "Active", joinedDate: "2026-07-09" },
-  { id: 8, name: "Vikram Singh", email: "vikram@example.com", phone: "9000000008", role: "Customer", city: "Hyderabad", status: "Active", joinedDate: "2026-08-21" },
+  {
+    id: 1,
+    name: "Ananya Sharma",
+    email: "ananya@example.com",
+    phone: "9876500001",
+    role: "Customer",
+    status: "Active",
+  },
+  {
+    id: 2,
+    name: "Arjun Reddy",
+    email: "arjun@example.com",
+    phone: "9876500002",
+    role: "Customer",
+    status: "Active",
+  },
+  {
+    id: 3,
+    name: "Priya Kumar",
+    email: "priya@example.com",
+    phone: "9876500003",
+    role: "Customer",
+    status: "Active",
+  },
+  {
+    id: 4,
+    name: "Rahul Verma",
+    email: "rahul@example.com",
+    phone: "9876500004",
+    role: "Customer",
+    status: "Active",
+  },
+  {
+    id: 5,
+    name: "Sneha Rao",
+    email: "sneha@example.com",
+    phone: "9876500005",
+    role: "Customer",
+    status: "Active",
+  },
 ];
 
-// ------------------------------------------------------------
-// 7. SAMPLE CUSTOMER ORDERS
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// SAMPLE ORDERS
+// ---------------------------------------------------------------------
 
 export const starterOrders = [
   {
-    id: 1001, orderNumber: "GN-ORD-1001", customerId: 1,
-    customerName: "Ananya Reddy",
-    items: [
-      { productId: 1, name: "Monstera Deliciosa", quantity: 1, price: 799 },
-      { productId: 51, name: "Ceramic Planter", quantity: 1, price: 449 },
-    ],
-    subtotal: 1248, deliveryCharge: 50, total: 1298,
-    paymentMethod: "Cash on Delivery", paymentStatus: "Pending",
-    status: "Delivered", address: "Miyapur, Hyderabad", orderDate: "2026-10-12",
+    id: 1,
+    orderNumber: "GN-ORD-1001",
+    customerId: 1,
+    customerName: "Ananya Sharma",
+    items: [{ productId: 1, name: "Monstera Deliciosa", quantity: 1, price: 599 }],
+    total: 599,
+    status: "Delivered",
+    paymentStatus: "Paid",
+    orderDate: "2026-10-12",
   },
   {
-    id: 1002, orderNumber: "GN-ORD-1002", customerId: 2,
-    customerName: "Arjun Sharma",
-    items: [{ productId: 2, name: "Snake Plant", quantity: 2, price: 499 }],
-    subtotal: 998, deliveryCharge: 50, total: 1048,
-    paymentMethod: "UPI", paymentStatus: "Paid",
-    status: "Delivered", address: "Kukatpally, Hyderabad", orderDate: "2026-10-15",
+    id: 2,
+    orderNumber: "GN-ORD-1002",
+    customerId: 2,
+    customerName: "Arjun Reddy",
+    items: [{ productId: 31, name: "Rose Plant", quantity: 2, price: 299 }],
+    total: 598,
+    status: "Processing",
+    paymentStatus: "Paid",
+    orderDate: "2026-10-18",
   },
   {
-    id: 1003, orderNumber: "GN-ORD-1003", customerId: 3,
-    customerName: "Priya Mehta",
-    items: [{ productId: 22, name: "Rose Plant", quantity: 3, price: 349 }],
-    subtotal: 1047, deliveryCharge: 50, total: 1097,
-    paymentMethod: "UPI", paymentStatus: "Paid",
-    status: "Processing", address: "Begumpet, Hyderabad", orderDate: "2026-10-18",
+    id: 3,
+    orderNumber: "GN-ORD-1003",
+    customerId: 3,
+    customerName: "Priya Kumar",
+    items: [{ productId: 76, name: "Terracotta Pot - Small", quantity: 2, price: 79 }],
+    total: 158,
+    status: "Shipped",
+    paymentStatus: "Paid",
+    orderDate: "2026-10-22",
   },
   {
-    id: 1004, orderNumber: "GN-ORD-1004", customerId: 4,
-    customerName: "Karthik Rao",
-    items: [
-      { productId: 41, name: "Organic Vegetable Seeds", quantity: 2, price: 199 },
-      { productId: 71, name: "Organic Vermicompost", quantity: 1, price: 199 },
-    ],
-    subtotal: 597, deliveryCharge: 40, total: 637,
-    paymentMethod: "Cash on Delivery", paymentStatus: "Pending",
-    status: "Confirmed", address: "Gachibowli, Hyderabad", orderDate: "2026-10-20",
-  },
-  {
-    id: 1005, orderNumber: "GN-ORD-1005", customerId: 5,
-    customerName: "Sneha Patel",
-    items: [{ productId: 21, name: "Peace Lily", quantity: 1, price: 599 }],
-    subtotal: 599, deliveryCharge: 50, total: 649,
-    paymentMethod: "UPI", paymentStatus: "Paid",
-    status: "Shipped", address: "Madhapur, Hyderabad", orderDate: "2026-10-22",
-  },
-  {
-    id: 1006, orderNumber: "GN-ORD-1006", customerId: 6,
+    id: 4,
+    orderNumber: "GN-ORD-1004",
+    customerId: 4,
     customerName: "Rahul Verma",
-    items: [{ productId: 61, name: "Gardening Tool Kit", quantity: 1, price: 699 }],
-    subtotal: 699, deliveryCharge: 50, total: 749,
-    paymentMethod: "UPI", paymentStatus: "Paid",
-    status: "Delivered", address: "Manikonda, Hyderabad", orderDate: "2026-10-25",
+    items: [{ productId: 91, name: "Garden Hand Trowel", quantity: 1, price: 149 }],
+    total: 149,
+    status: "Delivered",
+    paymentStatus: "Paid",
+    orderDate: "2026-10-25",
   },
   {
-    id: 1007, orderNumber: "GN-ORD-1007", customerId: 7,
-    customerName: "Divya Rao",
-    items: [
-      { productId: 4, name: "Money Plant", quantity: 2, price: 249 },
-      { productId: 53, name: "Terracotta Pot Set", quantity: 1, price: 599 },
-    ],
-    subtotal: 1097, deliveryCharge: 50, total: 1147,
-    paymentMethod: "UPI", paymentStatus: "Paid",
-    status: "Processing", address: "Secunderabad", orderDate: "2026-10-27",
-  },
-  {
-    id: 1008, orderNumber: "GN-ORD-1008", customerId: 8,
-    customerName: "Vikram Singh",
-    items: [{ productId: 32, name: "Aloe Vera", quantity: 3, price: 199 }],
-    subtotal: 597, deliveryCharge: 40, total: 637,
-    paymentMethod: "Cash on Delivery", paymentStatus: "Pending",
-    status: "Cancelled", address: "Kondapur, Hyderabad", orderDate: "2026-10-29",
+    id: 5,
+    orderNumber: "GN-ORD-1005",
+    customerId: 5,
+    customerName: "Sneha Rao",
+    items: [{ productId: 106, name: "Organic Vermicompost", quantity: 2, price: 149 }],
+    total: 298,
+    status: "Pending",
+    paymentStatus: "Pending",
+    orderDate: "2026-10-29",
   },
 ];
 
-// ------------------------------------------------------------
-// 8. SAMPLE GARDENING SERVICE BOOKINGS
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// SAMPLE SERVICE BOOKINGS
+// ---------------------------------------------------------------------
 
 export const starterBookings = [
   {
-    id: 2001, bookingNumber: "GN-BKG-2001", customerId: 1,
-    customerName: "Ananya Reddy", serviceId: 1, serviceName: "Home Gardening",
-    providerId: 7, providerName: "Rahul Kumar", date: "2026-12-02",
-    time: "09:00 AM", address: "Miyapur, Hyderabad", price: 799,
-    status: "Accepted", paymentStatus: "Pending", notes: "Help with arranging indoor plants.",
+    id: 1,
+    bookingNumber: "GN-BKG-1001",
+    customerId: 1,
+    customerName: "Ananya Sharma",
+    serviceId: 1,
+    serviceName: "Plant Installation",
+    providerId: 6,
+    bookingDate: "2026-12-04",
+    bookingTime: "10:00 AM",
+    amount: 499,
+    status: "Confirmed",
   },
   {
-    id: 2002, bookingNumber: "GN-BKG-2002", customerId: 2,
-    customerName: "Arjun Sharma", serviceId: 2, serviceName: "Lawn Maintenance",
-    providerId: 6, providerName: "GardenPro Services", date: "2026-12-03",
-    time: "10:00 AM", address: "Gachibowli, Hyderabad", price: 999,
-    status: "Pending", paymentStatus: "Pending", notes: "Regular lawn cleaning and maintenance.",
+    id: 2,
+    bookingNumber: "GN-BKG-1002",
+    customerId: 2,
+    customerName: "Arjun Reddy",
+    serviceId: 2,
+    serviceName: "Garden Maintenance",
+    providerId: 7,
+    bookingDate: "2026-12-05",
+    bookingTime: "11:00 AM",
+    amount: 799,
+    status: "Pending",
   },
   {
-    id: 2003, bookingNumber: "GN-BKG-2003", customerId: 3,
-    customerName: "Priya Mehta", serviceId: 3, serviceName: "Plant Care & Pruning",
-    providerId: 7, providerName: "Rahul Kumar", date: "2026-12-04",
-    time: "11:00 AM", address: "Begumpet, Hyderabad", price: 599,
-    status: "Completed", paymentStatus: "Paid", notes: "Pruning of balcony plants.",
+    id: 3,
+    bookingNumber: "GN-BKG-1003",
+    customerId: 3,
+    customerName: "Priya Kumar",
+    serviceId: 5,
+    serviceName: "Plant Repotting",
+    providerId: 7,
+    bookingDate: "2026-12-06",
+    bookingTime: "02:00 PM",
+    amount: 299,
+    status: "Confirmed",
   },
   {
-    id: 2004, bookingNumber: "GN-BKG-2004", customerId: 4,
-    customerName: "Karthik Rao", serviceId: 4, serviceName: "Garden Setup",
-    providerId: 9, providerName: "Green Thumb Services", date: "2026-12-05",
-    time: "09:30 AM", address: "Kondapur, Hyderabad", price: 1499,
-    status: "Pending", paymentStatus: "Pending", notes: "New terrace garden setup.",
-  },
-  {
-    id: 2005, bookingNumber: "GN-BKG-2005", customerId: 5,
-    customerName: "Sneha Patel", serviceId: 5, serviceName: "Balcony Garden Setup",
-    providerId: 7, providerName: "Rahul Kumar", date: "2026-12-06",
-    time: "02:00 PM", address: "Madhapur, Hyderabad", price: 1199,
-    status: "Accepted", paymentStatus: "Pending", notes: "Create a small balcony garden.",
-  },
-  {
-    id: 2006, bookingNumber: "GN-BKG-2006", customerId: 6,
-    customerName: "Rahul Verma", serviceId: 7, serviceName: "Plant Repotting",
-    providerId: 6, providerName: "GardenPro Services", date: "2026-12-07",
-    time: "04:00 PM", address: "Manikonda, Hyderabad", price: 399,
-    status: "Rejected", paymentStatus: "Pending", notes: "Repot five indoor plants.",
-  },
-  {
-    id: 2007, bookingNumber: "GN-BKG-2007", customerId: 7,
-    customerName: "Divya Rao", serviceId: 8, serviceName: "Garden Cleaning",
-    providerId: 9, providerName: "Green Thumb Services", date: "2026-12-08",
-    time: "08:00 AM", address: "Secunderabad", price: 699,
-    status: "Pending", paymentStatus: "Pending", notes: "Clean the outdoor garden.",
-  },
-  {
-    id: 2008, bookingNumber: "GN-BKG-2008", customerId: 8,
-    customerName: "Vikram Singh", serviceId: 9, serviceName: "Vegetable Garden Setup",
-    providerId: 7, providerName: "Rahul Kumar", date: "2026-12-09",
-    time: "10:00 AM", address: "Kondapur, Hyderabad", price: 1299,
-    status: "Accepted", paymentStatus: "Pending", notes: "Set up a small vegetable garden.",
+    id: 4,
+    bookingNumber: "GN-BKG-1004",
+    customerId: 4,
+    customerName: "Rahul Verma",
+    serviceId: 3,
+    serviceName: "Lawn Care",
+    providerId: 9,
+    bookingDate: "2026-12-07",
+    bookingTime: "09:00 AM",
+    amount: 999,
+    status: "Completed",
   },
 ];
 
-// ------------------------------------------------------------
-// 9. PRODUCT REVIEWS
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// SAMPLE PRODUCT REVIEWS
+// ---------------------------------------------------------------------
 
 export const starterReviews = [
-  { id: 1, productId: 1, customerId: 1, customerName: "Ananya Reddy", rating: 5, comment: "Beautiful plant. Received in excellent condition.", date: "2026-10-15" },
-  { id: 2, productId: 2, customerId: 2, customerName: "Arjun Sharma", rating: 5, comment: "Very easy to maintain. Good packaging.", date: "2026-10-18" },
-  { id: 3, productId: 21, customerId: 3, customerName: "Priya Mehta", rating: 5, comment: "Healthy plant with beautiful leaves.", date: "2026-10-20" },
-  { id: 4, productId: 22, customerId: 4, customerName: "Karthik Rao", rating: 4, comment: "Good quality rose plant.", date: "2026-10-21" },
-  { id: 5, productId: 41, customerId: 5, customerName: "Sneha Patel", rating: 5, comment: "Seeds arrived on time and were properly packed.", date: "2026-10-22" },
-  { id: 6, productId: 51, customerId: 6, customerName: "Rahul Verma", rating: 4, comment: "Nice planter with a good finish.", date: "2026-10-23" },
-  { id: 7, productId: 61, customerId: 7, customerName: "Divya Rao", rating: 5, comment: "Useful tools for home gardening.", date: "2026-10-24" },
-  { id: 8, productId: 4, customerId: 8, customerName: "Vikram Singh", rating: 5, comment: "Healthy money plant. Would recommend.", date: "2026-10-25" },
-  { id: 9, productId: 31, customerId: 1, customerName: "Ananya Reddy", rating: 4, comment: "Compact and attractive succulent.", date: "2026-10-26" },
-  { id: 10, productId: 32, customerId: 2, customerName: "Arjun Sharma", rating: 5, comment: "Good quality aloe vera plant.", date: "2026-10-27" },
-  { id: 11, productId: 53, customerId: 3, customerName: "Priya Mehta", rating: 5, comment: "Beautiful traditional terracotta pots.", date: "2026-10-28" },
-  { id: 12, productId: 71, customerId: 4, customerName: "Karthik Rao", rating: 5, comment: "Good compost for my home garden.", date: "2026-10-29" },
+  {
+    id: 1,
+    productId: 1,
+    customerId: 1,
+    customerName: "Ananya Sharma",
+    rating: 5,
+    comment: "Healthy plant and carefully packed.",
+    date: "2026-10-15",
+  },
+  {
+    id: 2,
+    productId: 2,
+    customerId: 2,
+    customerName: "Arjun Reddy",
+    rating: 5,
+    comment: "Good quality plant. Easy to maintain.",
+    date: "2026-10-18",
+  },
+  {
+    id: 3,
+    productId: 31,
+    customerId: 3,
+    customerName: "Priya Kumar",
+    rating: 4,
+    comment: "Beautiful flowers and healthy leaves.",
+    date: "2026-10-20",
+  },
+  {
+    id: 4,
+    productId: 91,
+    customerId: 4,
+    customerName: "Rahul Verma",
+    rating: 4,
+    comment: "Useful gardening tool.",
+    date: "2026-10-25",
+  },
 ];
 
-// ------------------------------------------------------------
-// 10. NOTIFICATIONS
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// SAMPLE NOTIFICATIONS
+// ---------------------------------------------------------------------
 
 export const starterNotifications = [
-  { id: 1, userId: 1, title: "Order Delivered", message: "Your order GN-ORD-1001 has been delivered.", type: "Order", read: false, date: "2026-10-12" },
-  { id: 2, userId: 1, title: "Booking Accepted", message: "Your Home Gardening booking has been accepted.", type: "Booking", read: false, date: "2026-11-25" },
-  { id: 3, userId: 2, title: "Order Delivered", message: "Your Snake Plant order has been delivered.", type: "Order", read: true, date: "2026-10-15" },
-  { id: 4, userId: 3, title: "Booking Completed", message: "Your Plant Care & Pruning service is completed.", type: "Booking", read: false, date: "2026-11-26" },
-  { id: 5, userId: 4, title: "New Booking Request", message: "Your Garden Setup request is awaiting confirmation.", type: "Booking", read: false, date: "2026-11-27" },
-  { id: 6, userId: 5, title: "Order Shipped", message: "Your Peace Lily order is on its way.", type: "Order", read: false, date: "2026-11-28" },
-  { id: 7, userId: 6, title: "Booking Update", message: "Your Plant Repotting request was rejected.", type: "Booking", read: true, date: "2026-11-28" },
-  { id: 8, userId: 7, title: "Welcome to GreenNest", message: "Explore plants and gardening services.", type: "General", read: true, date: "2026-11-29" },
-  { id: 9, userId: 8, title: "Order Cancelled", message: "Your order GN-ORD-1008 has been cancelled.", type: "Order", read: false, date: "2026-11-29" },
-  { id: 10, userId: 1, title: "Special Gardening Offer", message: "Explore our garden maintenance services.", type: "Promotion", read: false, date: "2026-11-30" },
+  {
+    id: 1,
+    title: "Welcome to GreenNest",
+    message: "Explore plants and gardening products for your home.",
+    type: "general",
+    read: false,
+    date: "2026-12-01",
+  },
+  {
+    id: 2,
+    title: "New products added",
+    message: "Explore our expanded collection of plants and gardening essentials.",
+    type: "product",
+    read: false,
+    date: "2026-12-01",
+  },
+  {
+    id: 3,
+    title: "Gardening services available",
+    message: "You can now explore and book gardening services.",
+    type: "service",
+    read: true,
+    date: "2026-12-01",
+  },
 ];
 
-// ------------------------------------------------------------
-// 11. STORAGE UTILITIES
-// ------------------------------------------------------------
+// ---------------------------------------------------------------------
+// LOCAL STORAGE HELPERS
+// ---------------------------------------------------------------------
 
 export function readSaved(key, fallback) {
+  if (typeof window === "undefined") {
+    return fallback;
+  }
+
   try {
-    if (typeof window === "undefined") {
+    const saved = localStorage.getItem(key);
+
+    if (saved === null) {
       return fallback;
     }
 
-    const saved = window.localStorage.getItem(key);
-    return saved !== null ? JSON.parse(saved) : fallback;
+    return JSON.parse(saved);
   } catch (error) {
-    console.error(`Unable to read ${key}:`, error);
+    console.error(`Unable to read localStorage key "${key}":`, error);
     return fallback;
   }
 }
 
 export function writeSaved(key, value) {
-  try {
-    if (typeof window === "undefined") {
-      return false;
-    }
+  if (typeof window === "undefined") {
+    return false;
+  }
 
-    window.localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
     return true;
   } catch (error) {
-    console.error(`Unable to save ${key}:`, error);
+    console.error(`Unable to save localStorage key "${key}":`, error);
     return false;
   }
 }
@@ -605,7 +761,12 @@ export function createId(items = []) {
     return 1;
   }
 
-  return Math.max(...items.map((item) => Number(item.id) || 0)) + 1;
+  const highestId = items.reduce((highest, item) => {
+    const currentId = Number(item.id) || 0;
+    return Math.max(highest, currentId);
+  }, 0);
+
+  return highestId + 1;
 }
 
 export function formatCurrency(amount) {
@@ -617,54 +778,29 @@ export function formatCurrency(amount) {
 }
 
 export function calculateInventoryValue(products = []) {
-  return products.reduce(
-    (total, product) =>
-      total + (Number(product.price) || 0) * (Number(product.stock) || 0),
-    0
-  );
+  return products.reduce((total, product) => {
+    return total + (Number(product.price) || 0) * (Number(product.stock) || 0);
+  }, 0);
 }
 
-export function getLowStockProducts(products = [], threshold = 5) {
-  return products.filter(
-    (product) =>
-      Number(product.stock) > 0 &&
-      Number(product.stock) <= threshold
-  );
+export function getLowStockProducts(products = [], threshold = 10) {
+  return products.filter((product) => {
+    return Number(product.stock) <= threshold;
+  });
 }
 
-export function getUnreadNotifications(notifications = [], userId) {
-  return notifications.filter(
-    (notification) =>
-      notification.userId === userId && !notification.read
-  );
+export function getUnreadNotifications(notifications = []) {
+  return notifications.filter((notification) => !notification.read);
 }
 
 export function calculateRevenue(orders = []) {
   return orders
-    .filter((order) => order.paymentStatus === "Paid")
-    .filter((order) => order.status !== "Cancelled")
-    .reduce((total, order) => total + Number(order.total || 0), 0);
-}
-
-// ------------------------------------------------------------
-// 12. PRODUCT CATEGORY COUNT HELPERS
-// ------------------------------------------------------------
-
-export function getProductCategoryCounts(products = starterProducts) {
-  return categories.map((category) => ({
-    category,
-    count: products.filter(
-      (product) => product.category === category
-    ).length,
-  }));
-}
-
-export function validateProductCategories(products = starterProducts) {
-  const counts = getProductCategoryCounts(products);
-
-  return {
-    valid: counts.every((item) => item.count >= 10),
-    totalProducts: products.length,
-    categories: counts,
-  };
+    .filter((order) => {
+      return (
+        order.paymentStatus === "Paid" ||
+        order.status === "Delivered" ||
+        order.status === "Completed"
+      );
+    })
+    .reduce((total, order) => total + (Number(order.total) || 0), 0);
 }
