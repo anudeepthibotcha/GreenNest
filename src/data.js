@@ -1,4 +1,3 @@
-
 /*
  * GreenNest - Complete Nursery & Gardening Product Catalogue
  * 8 categories × 15 products = 120 products
@@ -18,8 +17,8 @@ export const categories = [
   "Fertilizers & Soil",
 ];
 
-// Category images used as product-card image defaults.
-// Replace these URLs with your own product images whenever available.
+// Category images. These are now used only as a fallback image
+// (product.fallbackImage) if a product-specific photo cannot be loaded.
 const categoryImages = {
   "Indoor Plants":
     "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=900",
@@ -37,6 +36,177 @@ const categoryImages = {
     "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900",
   "Fertilizers & Soil":
     "https://images.unsplash.com/photo-1589923188900-85dae523342b?w=900",
+};
+
+/*
+ * Product photos
+ *
+ * Every product has its own photo, found by keyword (Flickr tags) through
+ * the free LoremFlickr service. The "?lock=<id>" part makes the same photo
+ * appear every time for the same product.
+ *
+ * To change a photo, edit that product's keywords below. For a completely
+ * custom picture, put your own image URL in the product's "image" field.
+ * Keep the keywords short, lowercase, comma-separated, without spaces.
+ */
+const IMAGE_WIDTH = 640;
+const IMAGE_HEIGHT = 480;
+
+const productImageKeywords = {
+  // Indoor Plants
+  "Monstera Deliciosa": "monstera",
+  "Snake Plant": "sansevieria,snakeplant",
+  "Peace Lily": "spathiphyllum,peacelily",
+  "Areca Palm": "arecapalm",
+  "ZZ Plant": "zamioculcas,zzplant",
+  "Rubber Plant": "ficuselastica,rubberplant",
+  "Golden Pothos": "pothos,epipremnum",
+  "Spider Plant": "chlorophytum,spiderplant",
+  "Boston Fern": "bostonfern,nephrolepis",
+  "Dracaena Marginata": "dracaena",
+  "Chinese Evergreen": "aglaonema",
+  "Philodendron Brasil": "philodendron",
+  "Calathea Orbifolia": "calathea",
+  "Fiddle Leaf Fig": "fiddleleaffig,ficuslyrata",
+  "Jade Plant": "crassula,jadeplant",
+
+  // Outdoor Plants
+  "Areca Palm Outdoor": "arecapalm,palmtree",
+  "Hibiscus Plant": "hibiscus",
+  "Croton Plant": "croton,codiaeum",
+  "Bougainvillea": "bougainvillea",
+  "Ixora Plant": "ixora",
+  "Money Plant Outdoor": "pothos,moneyplant",
+  "Bamboo Plant": "bamboo",
+  "Jasmine Plant": "jasminum,jasmineflower",
+  "Lemon Plant": "lemontree",
+  "Guava Plant": "guava,guavatree",
+  "Curry Leaf Plant": "curryleaf,curryleaves",
+  "Tulsi Plant": "tulsi,holybasil",
+  "Aloe Vera Outdoor": "aloevera",
+  "Tecoma Plant": "tecoma",
+  "Bottle Brush Plant": "bottlebrush,callistemon",
+
+  // Flowering Plants
+  "Rose Plant": "rosebush,roses",
+  "Peace Lily": "spathiphyllum,peacelily",
+  "Marigold Plant": "marigold,tagetes",
+  "Petunia Plant": "petunia",
+  "Geranium Plant": "geranium,pelargonium",
+  "Chrysanthemum": "chrysanthemum",
+  "Dahlia Plant": "dahlia",
+  "Anthurium": "anthurium",
+  "Kalanchoe Flowering": "kalanchoe",
+  "Periwinkle Plant": "catharanthus,vinca",
+  "Ixora Dwarf": "ixora",
+  "Plumeria Plant": "plumeria,frangipani",
+  "Begonia Plant": "begonia",
+  "Adenium Desert Rose": "adenium,desertrose",
+  "Balsam Plant": "impatiens",
+
+  // Succulents & Cacti
+  "Aloe Vera": "aloevera",
+  "Echeveria": "echeveria",
+  "Jade Succulent": "crassula,jadeplant",
+  "Haworthia Zebra": "haworthia",
+  "String of Pearls": "stringofpearls,senecio",
+  "Opuntia Cactus": "opuntia,pricklypear",
+  "Moon Cactus": "mooncactus,gymnocalycium",
+  "Mammillaria Cactus": "mammillaria",
+  "Sedum Morganianum": "sedum,burrostail",
+  "Gasteria": "gasteria",
+  "Agave Plant": "agave",
+  "Lithops Living Stones": "lithops,livingstones",
+  "String of Hearts": "ceropegia,stringofhearts",
+  "Graptopetalum": "graptopetalum,ghostplant",
+  "Barrel Cactus": "barrelcactus,echinocactus",
+
+  // Seeds
+  "Tomato Seeds": "tomato",
+  "Chilli Seeds": "chilli,chillipepper",
+  "Coriander Seeds": "coriander,cilantro",
+  "Spinach Seeds": "spinach",
+  "Fenugreek Seeds": "fenugreek,methi",
+  "Carrot Seeds": "carrot",
+  "Radish Seeds": "radish",
+  "Marigold Seeds": "marigold,tagetes",
+  "Sunflower Seeds": "sunflower",
+  "Zinnia Seeds": "zinnia",
+  "Basil Seeds": "basil",
+  "Lettuce Seeds": "lettuce",
+  "Cucumber Seeds": "cucumber",
+  "Pumpkin Seeds": "pumpkin",
+  "Cosmos Seeds": "cosmosflower,cosmosbipinnatus",
+
+  // Pots & Planters
+  "Terracotta Pot - Small": "terracottapot,flowerpot",
+  "Terracotta Pot - Large": "terracottapot,flowerpot",
+  "Ceramic Planter - White": "ceramicplanter,ceramicpot",
+  "Ceramic Planter - Blue": "ceramicplanter,bluepot",
+  "Hanging Planter": "hangingplanter,hangingbasket",
+  "Self-Watering Pot": "selfwateringplanter,flowerpot",
+  "Plastic Nursery Pots Set": "nurserypots,plantpots",
+  "Fiber Planter": "fiberplanter,planter",
+  "Wooden Planter Box": "planterbox,woodenplanter",
+  "Metal Plant Stand": "plantstand",
+  "Wall-Mounted Planter": "wallplanter,livingwall",
+  "Concrete Planter": "concreteplanter",
+  "Fabric Grow Bag - 12 inch": "growbag",
+  "Fabric Grow Bag - 18 inch": "growbag",
+  "Decorative Table Planter": "tableplanter,succulentplanter",
+
+  // Gardening Tools
+  "Garden Hand Trowel": "trowel,gardentrowel",
+  "Pruning Shears": "pruningshears,secateurs",
+  "Garden Hand Fork": "handfork,gardenfork",
+  "Watering Can - 1 Litre": "wateringcan",
+  "Watering Can - 5 Litre": "wateringcan",
+  "Garden Hose Pipe": "gardenhose",
+  "Spray Bottle": "spraybottle,plantmister",
+  "Garden Rake": "gardenrake,rake",
+  "Garden Gloves": "gardengloves,gardeninggloves",
+  "Weeder Tool": "weeder,weeding",
+  "Garden Shovel": "shovel,gardenshovel",
+  "Garden Tool Kit": "gardentools",
+  "Plant Support Stakes": "plantstakes,gardenstakes",
+  "Twist Plant Ties": "gardentwine,planttie",
+  "Leaf Cleaning Brush": "plantcare,houseplants",
+
+  // Fertilizers & Soil
+  "Organic Vermicompost": "vermicompost,wormcompost",
+  "Potting Mix": "pottingsoil,pottingmix",
+  "Cocopeat Block": "cocopeat,coir",
+  "Perlite": "perlite",
+  "Neem Cake Powder": "neem",
+  "Bone Meal Fertilizer": "fertilizer",
+  "Organic Manure": "manure,compost",
+  "NPK Plant Fertilizer": "fertilizer,fertiliser",
+  "Seaweed Extract": "seaweed,kelp",
+  "Liquid Plant Food": "plantfood",
+  "Cactus Potting Mix": "cactussoil,cactus",
+  "Orchid Potting Mix": "orchidbark,orchid",
+  "Garden Soil": "gardensoil,soil",
+  "Leaf Compost": "leafcompost,compost",
+  "Seed Starting Mix": "seedlings",
+};
+
+// Used only for a product that has no entry in productImageKeywords.
+const categoryImageKeywords = {
+  "Indoor Plants": "houseplant",
+  "Outdoor Plants": "gardenplant",
+  "Flowering Plants": "flowers",
+  "Succulents & Cacti": "succulent",
+  Seeds: "seeds",
+  "Pots & Planters": "flowerpot",
+  "Gardening Tools": "gardentools",
+  "Fertilizers & Soil": "gardensoil",
+};
+
+const buildProductImage = (name, category, id) => {
+  const keywords =
+    productImageKeywords[name] || categoryImageKeywords[category];
+
+  return `https://loremflickr.com/${IMAGE_WIDTH}/${IMAGE_HEIGHT}/${keywords}?lock=${id}`;
 };
 
 /*
@@ -248,7 +418,8 @@ export const starterProducts = categories.flatMap((category) => {
       size,
       availability: stock > 0 ? "In Stock" : "Out of Stock",
       featured,
-      image: categoryImages[category],
+      image: buildProductImage(name, category, id),
+      fallbackImage: categoryImages[category],
     };
   });
 });
@@ -725,7 +896,7 @@ export const starterNotifications = [
 
 
 // Increment this version whenever you replace the starter product catalogue.
-export const CATALOGUE_VERSION = "greennest-catalogue-v2";
+export const CATALOGUE_VERSION = "greennest-catalogue-v3";
 
 export function readSaved(key, fallback) {
   if (typeof window === "undefined") {
