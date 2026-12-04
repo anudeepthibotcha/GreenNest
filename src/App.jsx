@@ -73,10 +73,70 @@ function ProductCard({ product, onAdd }) {
   );
 }
 
+const serviceImages = {
+  "Plant Installation":
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200&h=200&fit=crop",
+
+  "Garden Maintenance":
+    "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=200&h=200&fit=crop",
+
+  "Lawn Care":
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200&h=200&fit=crop",
+
+  "Balcony Garden Setup":
+    "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=200&h=200&fit=crop",
+
+  "Plant Repotting":
+    "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=200&h=200&fit=crop",
+
+  "Terrace Garden Setup":
+    "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=200&h=200&fit=crop",
+
+  "Pruning and Trimming":
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200&h=200&fit=crop",
+
+  "Kitchen Garden Setup":
+    "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=200&h=200&fit=crop",
+
+  "Plant Health Consultation":
+    "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=200&h=200&fit=crop",
+
+  "Seasonal Garden Cleanup":
+    "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=200&h=200&fit=crop",
+};
+
+const serviceFallbackIcons = {
+  "Plant Installation": "🪴",
+  "Garden Maintenance": "🌿",
+  "Lawn Care": "🌱",
+  "Balcony Garden Setup": "🏡",
+  "Plant Repotting": "🪴",
+  "Terrace Garden Setup": "🌳",
+  "Pruning and Trimming": "✂️",
+  "Kitchen Garden Setup": "🥬",
+  "Plant Health Consultation": "🔎",
+  "Seasonal Garden Cleanup": "🍃",
+};
+
 function ServiceCard({ service, onBook }) {
+  const fallbackIcon =
+    service.emoji ||
+    serviceFallbackIcons[service.name] ||
+    "🌿";
+
   return (
     <article className="service-card">
-      <div className="service-icon">{service.emoji}</div>
+      <div className="service-icon">
+        <span>{fallbackIcon}</span>
+
+        <img
+          src={serviceImages[service.name]}
+          alt={service.name}
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
+      </div>
 
       <div>
         <h3>{service.name}</h3>

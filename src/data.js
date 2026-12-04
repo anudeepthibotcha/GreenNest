@@ -723,12 +723,56 @@ export const starterNotifications = [
 // LOCAL STORAGE HELPERS
 // ---------------------------------------------------------------------
 
+
+// Increment this version whenever you replace the starter product catalogue.
+export const CATALOGUE_VERSION = "greennest-catalogue-v2";
+
 export function readSaved(key, fallback) {
   if (typeof window === "undefined") {
     return fallback;
   }
 
   try {
+    // Refresh the old product catalogue when a new catalogue version is introduced.
+    if (key === "gn_products") {
+      const savedVersion = localStorage.getItem(
+        "gn_products_version"
+      );
+
+      const savedProducts = localStorage.getItem("gn_products");
+
+      let parsedProducts = null;
+
+      try {
+        parsedProducts = savedProducts
+          ? JSON.parse(savedProducts)
+          : null;
+      } catch {
+        parsedProducts = null;
+      }
+
+      const needsRefresh =
+        savedVersion !== CATALOGUE_VERSION ||
+        !Array.isArray(parsedProducts) ||
+        parsedProducts.length < fallback.length;
+
+      if (needsRefresh) {
+        localStorage.setItem(
+          "gn_products",
+          JSON.stringify(fallback)
+        );
+
+        localStorage.setItem(
+          "gn_products_version",
+          CATALOGUE_VERSION
+        );
+
+        return fallback;
+      }
+
+      return parsedProducts;
+    }
+
     const saved = localStorage.getItem(key);
 
     if (saved === null) {
@@ -737,24 +781,15 @@ export function readSaved(key, fallback) {
 
     return JSON.parse(saved);
   } catch (error) {
-    console.error(`Unable to read localStorage key "${key}":`, error);
+    console.error(
+      `Unable to read localStorage key "${key}":`,
+      error
+    );
+
     return fallback;
   }
 }
 
-export function writeSaved(key, value) {
-  if (typeof window === "undefined") {
-    return false;
-  }
-
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (error) {
-    console.error(`Unable to save localStorage key "${key}":`, error);
-    return false;
-  }
-}
 
 export function createId(items = []) {
   if (!Array.isArray(items) || items.length === 0) {
